@@ -56,7 +56,27 @@ static assets. The included `vercel.json` makes framework detection explicit.
 Variables prefixed with `VITE_` are included in the browser bundle. Keep secrets
 unprefixed so they remain server-only.
 
+## Search and holiday data
 
+The production site is [Day Off Atlas](https://day-off-atlas.vercel.app).
+Search engines can discover country calendars through `/holidays` and
+`/sitemap.xml`. The sitemap features the current and next UTC calendar years.
+Calendar URLs stay fixed when the featured years change.
+
+After deployment, check that `/robots.txt` points to the production sitemap and
+that a country calendar such as `/holidays/jp/2027` includes its holiday names,
+dates, and canonical URL in the initial HTML. Verify that preview HTML sends
+`X-Robots-Tag: noindex`. In Google Search Console, submit `/sitemap.xml` for the
+production property and use URL Inspection to check the homepage, directory,
+and a representative country calendar.
+
+The plain-text guide at `/llms.txt` has examples for the public JSON API.
+Use `/api/v1/countries` to find country codes and
+`/api/v1/countries/DE/regions` to find subdivision codes for Germany.
+For example, `/api/v1/holidays?country=DE&year=2027&region=BY` returns holidays
+applicable in Bavaria. Omit `region` for national results. Dates use the local
+calendar, and the `type` field distinguishes public holidays from observances
+and other entries.
 
 ## Routing
 

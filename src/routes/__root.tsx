@@ -3,9 +3,11 @@ import type { QueryClient } from "@tanstack/react-query";
 import {
 	createRootRouteWithContext,
 	HeadContent,
+	Link,
 	Scripts,
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
+import { SITE_NAME } from "@/lib/seo";
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
 import appCss from "../styles.css?url";
 
@@ -21,15 +23,18 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 		meta: [
 			{ charSet: "utf-8" },
 			{ name: "viewport", content: "width=device-width, initial-scale=1" },
-			{ title: "Day Off Atlas" },
-			{
-				name: "description",
-				content:
-					"Explore public holidays for countries around the world on an interactive map.",
-			},
+			{ title: SITE_NAME },
 		],
 		links: [{ rel: "stylesheet", href: appCss }],
 	}),
+	notFoundComponent: () => (
+		<main className="mx-auto max-w-4xl space-y-3 px-4 py-8">
+			<h1 className="text-2xl font-semibold">Page not found</h1>
+			<Link to="/holidays" className="underline underline-offset-4">
+				Browse public holidays by country
+			</Link>
+		</main>
+	),
 	shellComponent: RootDocument,
 });
 

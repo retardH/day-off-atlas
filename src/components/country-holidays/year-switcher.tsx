@@ -1,8 +1,6 @@
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const MIN_YEAR = 1970;
-const MAX_YEAR = 2100;
+import { MAX_HOLIDAY_YEAR, MIN_HOLIDAY_YEAR } from "@/lib/calendar";
 
 export function YearSwitcher({
 	year,
@@ -17,7 +15,7 @@ export function YearSwitcher({
 				variant="outline"
 				size="icon-sm"
 				onClick={() => onChange(year - 1)}
-				disabled={year <= MIN_YEAR}
+				disabled={year <= MIN_HOLIDAY_YEAR}
 				aria-label="Previous year"
 			>
 				<ChevronLeftIcon />
@@ -29,7 +27,7 @@ export function YearSwitcher({
 				variant="outline"
 				size="icon-sm"
 				onClick={() => onChange(year + 1)}
-				disabled={year >= MAX_YEAR}
+				disabled={year >= MAX_HOLIDAY_YEAR}
 				aria-label="Next year"
 			>
 				<ChevronRightIcon />

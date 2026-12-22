@@ -1,6 +1,7 @@
 import * as Sentry from "@sentry/tanstackstart-react";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { MAX_HOLIDAY_YEAR, MIN_HOLIDAY_YEAR } from "@/lib/calendar";
 import {
 	getCountryHolidays,
 	getPublicHolidaysOn,
@@ -18,7 +19,7 @@ export const fetchCountries = createServerFn({ method: "GET" }).handler(() =>
 
 const countryHolidaysInput = z.object({
 	country: countryCode,
-	year: z.number().int().min(1970).max(2100),
+	year: z.number().int().min(MIN_HOLIDAY_YEAR).max(MAX_HOLIDAY_YEAR),
 	region: z.string().min(1).max(10).optional(),
 });
 

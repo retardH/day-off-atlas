@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useRef, useState } from "react";
 import { z } from "zod";
 import { CountryHolidaysDialog } from "@/components/country-holidays/country-holidays-dialog";
@@ -12,7 +12,9 @@ import {
   type WorldMapHandle,
 } from "@/components/world-map/world-map";
 import { useUserCountry } from "@/hooks/use-user-country";
+import { MAX_HOLIDAY_YEAR, MIN_HOLIDAY_YEAR } from "@/lib/calendar";
 import { countriesQuery, countryHolidaysQuery } from "@/lib/holiday-queries";
+import { pageHead, SITE_NAME } from "@/lib/seo";
 
 const searchSchema = z.object({
   country: z
@@ -21,7 +23,13 @@ const searchSchema = z.object({
     .regex(/^[A-Z]{2}$/)
     .optional()
     .catch(undefined),
-  year: z.coerce.number().int().min(1970).max(2100).optional().catch(undefined),
+  year: z.coerce
+    .number()
+    .int()
+    .min(MIN_HOLIDAY_YEAR)
+    .max(MAX_HOLIDAY_YEAR)
+    .optional()
+    .catch(undefined),
   region: z.string().min(1).max(10).optional().catch(undefined),
 });
 
@@ -36,7 +44,7 @@ export const Route = createFileRoute("/")({
   }),
   loader: async ({ context: { queryClient }, deps }) => {
     const countries = await queryClient.query(countriesQuery());
-    // Preload holidays so shared links render the open dialog with data on the server.
+    // Preload data for the dialog opened by a shared map link.
     if (deps.country && countries.some((c) => c.code === deps.country)) {
       await queryClient.query(
         countryHolidaysQuery(
@@ -46,7 +54,20 @@ export const Route = createFileRoute("/")({
         ),
       );
     }
+    return {
+      filtered: [deps.country, deps.year, deps.region].some(
+        (value) => value !== undefined,
+      ),
+    };
   },
+  head: ({ loaderData }) =>
+    pageHead({
+      title: `World Holidays Map | ${SITE_NAME}`,
+      description:
+        "Explore holidays around the world on an interactive map. Find national and regional holidays or browse calendars by country and year.",
+      path: loaderData?.filtered ? undefined : "/",
+      noindex: loaderData?.filtered,
+    }),
   component: Home,
 });
 
@@ -86,12 +107,18 @@ function Home() {
     <div className="mx-auto flex min-h-dvh max-w-7xl flex-col gap-4 px-4 py-4 sm:py-6">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-heading text-xl md:text-2xl font-semibold tracking-tight">
-            Day Off Atlas
+          <h1 className="font-heading text-2xl md:text-3xl font-semibold tracking-tight">
+            Day <span className="text-primary">Off</span> Atlas
           </h1>
-          <p className="text-sm text-muted-foreground">
-            Click a country or search to see its public holidays.
+          <p className="text-base text-muted-foreground">
+            Click a country or search to see its holidays.
           </p>
+          <Link
+            to="/holidays"
+            className="text-sm text-muted-foreground underline underline-offset-5 hover:text-foreground"
+          >
+            Browse calendars by country
+          </Link>
         </div>
         <div className="flex items-center gap-2">
           <div className="flex-1 sm:flex-none">

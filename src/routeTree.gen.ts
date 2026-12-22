@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as HolidaysRouteImport } from './routes/holidays'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ApiV1CountriesRouteImport } from './routes/api.v1.countries'
+import { Route as ApiV1HolidaysRouteImport } from './routes/api.v1.holidays'
+import { Route as HolidaysCountryYearRouteImport } from './routes/holidays_.$country.$year'
+import { Route as ApiV1CountriesCountryRegionsRouteImport } from './routes/api.v1.countries.$country.regions'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HolidaysRoute = HolidaysRouteImport.update({
+  id: '/holidays',
+  path: '/holidays',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1CountriesRoute = ApiV1CountriesRouteImport.update({
+  id: '/api/v1/countries',
+  path: '/api/v1/countries',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1HolidaysRoute = ApiV1HolidaysRouteImport.update({
+  id: '/api/v1/holidays',
+  path: '/api/v1/holidays',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HolidaysCountryYearRoute = HolidaysCountryYearRouteImport.update({
+  id: '/holidays_/$country/$year',
+  path: '/holidays/$country/$year',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiV1CountriesCountryRegionsRoute =
+  ApiV1CountriesCountryRegionsRouteImport.update({
+    id: '/$country/regions',
+    path: '/$country/regions',
+    getParentRoute: () => ApiV1CountriesRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/holidays': typeof HolidaysRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/api/v1/countries': typeof ApiV1CountriesRouteWithChildren
+  '/api/v1/holidays': typeof ApiV1HolidaysRoute
+  '/holidays/$country/$year': typeof HolidaysCountryYearRoute
+  '/api/v1/countries/$country/regions': typeof ApiV1CountriesCountryRegionsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/holidays': typeof HolidaysRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/api/v1/countries': typeof ApiV1CountriesRouteWithChildren
+  '/api/v1/holidays': typeof ApiV1HolidaysRoute
+  '/holidays/$country/$year': typeof HolidaysCountryYearRoute
+  '/api/v1/countries/$country/regions': typeof ApiV1CountriesCountryRegionsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/holidays': typeof HolidaysRoute
+  '/llms.txt': typeof LlmsDottxtRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/api/v1/countries': typeof ApiV1CountriesRouteWithChildren
+  '/api/v1/holidays': typeof ApiV1HolidaysRoute
+  '/holidays_/$country/$year': typeof HolidaysCountryYearRoute
+  '/api/v1/countries/$country/regions': typeof ApiV1CountriesCountryRegionsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/holidays'
+    | '/llms.txt'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/api/v1/countries'
+    | '/api/v1/holidays'
+    | '/holidays/$country/$year'
+    | '/api/v1/countries/$country/regions'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/holidays'
+    | '/llms.txt'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/api/v1/countries'
+    | '/api/v1/holidays'
+    | '/holidays/$country/$year'
+    | '/api/v1/countries/$country/regions'
+  id:
+    | '__root__'
+    | '/'
+    | '/holidays'
+    | '/llms.txt'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/api/v1/countries'
+    | '/api/v1/holidays'
+    | '/holidays_/$country/$year'
+    | '/api/v1/countries/$country/regions'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  HolidaysRoute: typeof HolidaysRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ApiV1CountriesRoute: typeof ApiV1CountriesRouteWithChildren
+  ApiV1HolidaysRoute: typeof ApiV1HolidaysRoute
+  HolidaysCountryYearRoute: typeof HolidaysCountryYearRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,86 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/holidays': {
+      id: '/holidays'
+      path: '/holidays'
+      fullPath: '/holidays'
+      preLoaderRoute: typeof HolidaysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/countries': {
+      id: '/api/v1/countries'
+      path: '/api/v1/countries'
+      fullPath: '/api/v1/countries'
+      preLoaderRoute: typeof ApiV1CountriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/holidays': {
+      id: '/api/v1/holidays'
+      path: '/api/v1/holidays'
+      fullPath: '/api/v1/holidays'
+      preLoaderRoute: typeof ApiV1HolidaysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/holidays_/$country/$year': {
+      id: '/holidays_/$country/$year'
+      path: '/holidays/$country/$year'
+      fullPath: '/holidays/$country/$year'
+      preLoaderRoute: typeof HolidaysCountryYearRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/v1/countries/$country/regions': {
+      id: '/api/v1/countries/$country/regions'
+      path: '/$country/regions'
+      fullPath: '/api/v1/countries/$country/regions'
+      preLoaderRoute: typeof ApiV1CountriesCountryRegionsRouteImport
+      parentRoute: typeof ApiV1CountriesRoute
+    }
   }
 }
 
+interface ApiV1CountriesRouteChildren {
+  ApiV1CountriesCountryRegionsRoute: typeof ApiV1CountriesCountryRegionsRoute
+}
+
+const ApiV1CountriesRouteChildren: ApiV1CountriesRouteChildren = {
+  ApiV1CountriesCountryRegionsRoute: ApiV1CountriesCountryRegionsRoute,
+}
+
+const ApiV1CountriesRouteWithChildren = ApiV1CountriesRoute._addFileChildren(
+  ApiV1CountriesRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  HolidaysRoute: HolidaysRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ApiV1CountriesRoute: ApiV1CountriesRouteWithChildren,
+  ApiV1HolidaysRoute: ApiV1HolidaysRoute,
+  HolidaysCountryYearRoute: HolidaysCountryYearRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

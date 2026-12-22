@@ -1,7 +1,7 @@
 /**
  * Server-only wrapper around `date-holidays`.
  * The library ships a large data bundle, so never import this from client code;
- * go through the server functions in `src/server/holidays.ts`.
+ * use a server function or a server route to access it.
  */
 import Holidays from "date-holidays";
 import type { Country, Holiday, HolidayType, Region } from "./holiday-types";
@@ -52,6 +52,7 @@ function normalize(en: RawHoliday, local?: RawHoliday): Holiday {
 }
 
 const holidayCache = new Map<string, Holiday[]>();
+const MAX_CACHED_CALENDARS = 512;
 
 export function getCountryHolidays({
 	country,
@@ -65,7 +66,11 @@ export function getCountryHolidays({
 	if (!isSupportedCountry(country)) return [];
 	const cacheKey = `${country}:${region ?? ""}:${year}`;
 	const cached = holidayCache.get(cacheKey);
-	if (cached) return cached;
+	if (cached) {
+		holidayCache.delete(cacheKey);
+		holidayCache.set(cacheKey, cached);
+		return cached;
+	}
 
 	// Separate instances: a lang argument on getHolidays can leak into later calls.
 	const english = new Holidays(country, region ?? "").getHolidays(year, "en");
@@ -78,6 +83,10 @@ export function getCountryHolidays({
 		.sort((a, b) => a.date.localeCompare(b.date));
 
 	holidayCache.set(cacheKey, result);
+	if (holidayCache.size > MAX_CACHED_CALENDARS) {
+		const oldest = holidayCache.keys().next();
+		if (!oldest.done) holidayCache.delete(oldest.value);
+	}
 	return result;
 }
 
