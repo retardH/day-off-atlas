@@ -7,6 +7,7 @@ import {
 	Scripts,
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
+import { SiteHeader } from "@/components/site-header";
 import { SITE_NAME } from "@/lib/seo";
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
 import appCss from "../styles.css?url";
@@ -28,7 +29,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 		links: [{ rel: "stylesheet", href: appCss }],
 	}),
 	notFoundComponent: () => (
-		<main className="mx-auto max-w-4xl space-y-3 px-4 py-8">
+		<main className="mx-auto w-full max-w-4xl space-y-3 px-4 py-8">
 			<h1 className="text-2xl font-semibold">Page not found</h1>
 			<Link to="/holidays" className="underline underline-offset-4">
 				Browse public holidays by country
@@ -47,7 +48,10 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 				<HeadContent />
 			</head>
 			<body className="bg-background text-foreground antialiased">
-				{children}
+				<div className="flex min-h-dvh flex-col">
+					<SiteHeader />
+					{children}
+				</div>
 				{import.meta.env.DEV && (
 					<TanStackDevtools
 						config={{ position: "bottom-right" }}

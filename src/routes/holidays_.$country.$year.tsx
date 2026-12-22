@@ -77,29 +77,35 @@ function CountryCalendar() {
   const { country, year, holidays } = Route.useLoaderData();
 
   return (
-    <main className="mx-auto max-w-3xl space-y-6 px-4 py-8 sm:px-6">
+    <main className="mx-auto w-full max-w-3xl space-y-6 px-4 py-8 sm:px-6">
       <header className="space-y-3">
-        <nav
-          aria-label="Calendar navigation"
-          className="flex flex-wrap gap-4 text-sm"
-        >
-          <Link
-            to="/holidays"
-            className="underline underline-offset-4 text-muted-foreground hover:text-accent-foreground"
-          >
-            All countries
-          </Link>
+        <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
+          <ol className="flex flex-wrap items-center gap-1.5">
+            <li>
+              <Link to="/holidays" className="hover:text-foreground">
+                Calendars
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li>{country.name}</li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-foreground">
+              {year}
+            </li>
+          </ol>
+        </nav>
+        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
+          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+            {country.name} public holidays in {year}
+          </h1>
           <Link
             to="/"
             search={{ country: country.code, year }}
-            className="underline underline-offset-4 text-muted-foreground hover:text-accent-foreground"
+            className="text-sm underline underline-offset-4 text-muted-foreground hover:text-foreground"
           >
-            Open in map
+            View on map
           </Link>
-        </nav>
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-          {country.name} public holidays in {year}
-        </h1>
+        </div>
       </header>
       <form
         key={year}

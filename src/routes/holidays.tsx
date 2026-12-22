@@ -22,14 +22,8 @@ function HolidayDirectory() {
   const { countries, years } = Route.useLoaderData();
 
   return (
-    <main className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
+    <main className="mx-auto w-full max-w-5xl space-y-6 px-4 py-8 sm:px-6">
       <header className="space-y-2">
-        <Link
-          className="text-sm underline underline-offset-4 text-muted-foreground hover:text-accent-foreground"
-          to="/"
-        >
-          World map
-        </Link>
         <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
           Public holidays by country
         </h1>

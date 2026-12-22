@@ -1,10 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useRef, useState } from "react";
 import { z } from "zod";
 import { CountryHolidaysDialog } from "@/components/country-holidays/country-holidays-dialog";
 import { CountrySearch } from "@/components/country-search";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { TodayHolidayDialog } from "@/components/today-holiday-dialog";
 import { LocationPinIcon } from "@/components/world-map/location-pin";
 import {
@@ -104,34 +103,23 @@ function Home() {
     : undefined;
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-7xl flex-col gap-4 px-4 py-4 sm:py-6">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 px-4 py-4 sm:py-6">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h1 className="font-heading text-2xl md:text-3xl font-semibold tracking-tight">
-            Day <span className="text-primary">Off</span> Atlas
-          </h1>
+          <h1 className="sr-only">World holidays map</h1>
           <p className="text-base text-muted-foreground">
             Click a country or search to see its holidays.
           </p>
-          <Link
-            to="/holidays"
-            className="text-sm text-muted-foreground underline underline-offset-5 hover:text-foreground"
-          >
-            Browse calendars by country
-          </Link>
         </div>
-        <div className="flex items-center gap-2">
-          <div className="flex-1 sm:flex-none">
-            <CountrySearch
-              countries={countries}
-              value={search.country}
-              onSelect={(code) => openCountry(code, { zoom: true })}
-              disabled={countries.length === 0}
-            />
-          </div>
-          <ThemeToggle />
+        <div className="w-full sm:w-auto">
+          <CountrySearch
+            countries={countries}
+            value={search.country}
+            onSelect={(code) => openCountry(code, { zoom: true })}
+            disabled={countries.length === 0}
+          />
         </div>
-      </header>
+      </div>
 
       <main className="flex flex-1 flex-col justify-center">
         <p className="sr-only">
