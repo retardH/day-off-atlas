@@ -38,7 +38,7 @@ export function CountrySearch({
       <ComboboxInput
         placeholder="Search a country…"
         aria-label="Search a country"
-        className="w-full sm:w-72"
+        className="h-9 w-full"
         disabled={disabled}
       />
       <ComboboxContent>

@@ -5,11 +5,13 @@ import {
 	HeadContent,
 	Link,
 	Scripts,
+	useMatchRoute,
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 import { SiteHeader } from "@/components/site-header";
 import { SITE_NAME } from "@/lib/seo";
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
+import headingFont from "@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2?url";
 import appCss from "../styles.css?url";
 
 interface MyRouterContext {
@@ -39,6 +41,14 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 		],
 		links: [
 			{ rel: "stylesheet", href: appCss },
+			// The page title is the first thing seen; load its font early.
+			{
+				rel: "preload",
+				as: "font",
+				type: "font/woff2",
+				href: headingFont,
+				crossOrigin: "anonymous",
+			},
 			{ rel: "icon", href: "/favicon.ico", sizes: "any" },
 			{
 				rel: "icon",
@@ -62,7 +72,7 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 	}),
 	notFoundComponent: () => (
 		<main className="mx-auto w-full max-w-4xl space-y-3 px-4 py-8">
-			<h1 className="text-2xl font-semibold">Page not found</h1>
+			<h1 className="font-heading text-2xl font-medium tracking-tight">Page not found</h1>
 			<Link to="/holidays" className="underline underline-offset-4">
 				Browse public holidays by country
 			</Link>
@@ -72,6 +82,8 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+	const isHome = !!useMatchRoute()({ to: "/" });
+
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<head>
@@ -81,7 +93,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 			</head>
 			<body className="bg-background text-foreground antialiased">
 				<div className="flex min-h-dvh flex-col">
-					<SiteHeader />
+					{!isHome && <SiteHeader />}
 					{children}
 				</div>
 				{import.meta.env.DEV && (

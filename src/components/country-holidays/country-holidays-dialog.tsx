@@ -111,7 +111,7 @@ function DialogBody({
   return (
     <>
       <DialogHeader className="px-4 pt-4 pr-12">
-        <DialogTitle className="flex items-center gap-2 text-base">
+        <DialogTitle className="flex items-center gap-2 text-xl leading-tight">
           <span aria-hidden="true" className="text-xl leading-none">
             {flagEmoji(country)}
           </span>

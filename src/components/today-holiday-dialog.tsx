@@ -81,7 +81,7 @@ export function TodayHolidayDialog({
 			<DialogContent className="sm:max-w-md">
 				<DialogHeader className="items-center text-center">
 					<PartyPopperIcon className="mb-1 size-8 text-primary" />
-					<DialogTitle className="text-base">Today is {first.name}</DialogTitle>
+					<DialogTitle className="text-xl leading-tight text-balance">Today is {first.name}</DialogTitle>
 					<DialogDescription>
 						<span aria-hidden="true">{flagEmoji(userCountry)} </span>A public
 						holiday in {place} ·{" "}

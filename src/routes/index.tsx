@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { z } from "zod";
 import { CountryHolidaysDialog } from "@/components/country-holidays/country-holidays-dialog";
 import { CountrySearch } from "@/components/country-search";
+import { SiteNav, Wordmark } from "@/components/site-header";
 import { TodayHolidayDialog } from "@/components/today-holiday-dialog";
 import { LocationPinIcon } from "@/components/world-map/location-pin";
 import {
@@ -104,14 +105,18 @@ function Home() {
 
   return (
     <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-4 px-4 py-4 sm:py-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h1 className="sr-only">World holidays map</h1>
-          <p className="text-base text-muted-foreground">
-            Click a country or search to see its holidays.
-          </p>
+      <header className="relative">
+        <div className="flex justify-end sm:absolute sm:top-0 sm:right-0">
+          <SiteNav />
         </div>
-        <div className="w-full sm:w-auto">
+        <h1 className="mt-4 font-heading text-3xl leading-none font-medium tracking-tight sm:mt-0 sm:text-4xl">
+          <Wordmark />
+          <span className="sr-only">: world holidays map</span>
+        </h1>
+        <p className="mt-3 text-base text-muted-foreground">
+          Click a country or search to see its holidays.
+        </p>
+        <div className="mt-4 sm:max-w-xs">
           <CountrySearch
             countries={countries}
             value={search.country}
@@ -119,7 +124,7 @@ function Home() {
             disabled={countries.length === 0}
           />
         </div>
-      </div>
+      </header>
 
       <main className="flex flex-1 flex-col justify-center">
         <p className="sr-only">

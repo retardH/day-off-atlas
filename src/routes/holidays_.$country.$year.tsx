@@ -94,8 +94,8 @@ function CountryCalendar() {
             </li>
           </ol>
         </nav>
-        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <h1 className="font-heading text-2xl leading-tight font-medium tracking-tight text-balance sm:text-3xl">
             {country.name} public holidays in {year}
           </h1>
           <Link

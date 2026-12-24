@@ -281,7 +281,7 @@ function WorldMapCanvas({
       <svg
         ref={svgRef}
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-        className="block h-auto max-h-[calc(100dvh-10rem)] w-full touch-none select-none"
+        className="block h-auto max-h-[calc(100dvh-17rem)] w-full touch-none select-none"
         onPointerMove={handlePointerMove}
         onPointerLeave={() => setTooltip(null)}
         onClick={handleClick}
